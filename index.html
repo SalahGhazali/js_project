@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مدير المهام الذكي</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body dir="rtl">
+  <header class="topbar">
+    <h1>مدير المهام الذكي</h1>
+    <div class="controls">
+      <input id="taskInput" type="text" placeholder="ما هي المهمة القادمة؟" />
+      <select id="prioritySelect">
+        <option value="low">أولوية منخفضة</option>
+        <option value="medium">أولوية متوسطة</option>
+        <option value="high">أولوية قصوى</option>
+      </select>
+      <button id="addBtn" class="btn primary">إضافة مهمة</button>
+      <button id="clearAllBtn" class="btn danger">حذف الكل</button>
+    </div>
+  </header>
+
+  <main class="board">
+    <section class="column" data-status="todo">
+      <h2>المهام <span class="count" id="count-todo">0</span></h2>
+      <div class="list" id="todoList"></div>
+    </section>
+
+    <section class="column" data-status="doing">
+      <h2>قيد العمل <span class="count" id="count-doing">0</span></h2>
+      <div class="list" id="doingList"></div>
+    </section>
+
+    <section class="column" data-status="done">
+      <h2>منتهية <span class="count" id="count-done">0</span></h2>
+      <div class="list" id="doneList"></div>
+    </section>
+  </main>
+
+  <template id="taskTemplate">
+    <div class="task">
+      <div class="task-main">
+        <span class="task-title"></span>
+        <span class="task-priority"></span>
+      </div>
+      <div class="task-actions">
+        <button class="btn move-left" title="نقل للخلف">▶</button>
+        <button class="btn move-right" title="نقل للأمام">◀</button>
+        <button class="btn done" title="حذف">🗑</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

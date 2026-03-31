@@ -1,0 +1,192 @@
+/* إعدادات الخطوط والخلفية الأساسية */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #eef2f7; /* لون الخلفية السماوي الباهت */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* العنوان الرئيسي */
+h1 {
+    color: #4354b0;
+    margin-bottom: 30px;
+    font-size: 2.2rem;
+}
+
+/* الشريط العلوي للتحكم */
+.topbar {
+    width: 100%;
+    max-width: 1100px;
+    text-align: center;
+}
+
+.controls {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+/* تنسيق المدخلات */
+#taskInput, #prioritySelect {
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+#taskInput {
+    flex: 3;
+    min-width: 200px;
+}
+
+#prioritySelect {
+    flex: 1;
+    min-width: 150px;
+    color: #555;
+}
+
+#taskInput:focus {
+    border-color: #6c63ff;
+}
+
+/* تنسيق الأزرار */
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s;
+    color: white;
+}
+
+.btn.primary {
+    background-color: #6366f1; /* اللون البنفسجي */
+}
+
+.btn.danger {
+    background-color: #ef5350; /* اللون الأحمر */
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* تنسيق اللوحة (Board) */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* تنسيق الأعمدة */
+.column {
+    background-color: #ffffff;
+    border-radius: 20px;
+    min-height: 500px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border-top: 8px solid; /* الحافة العلوية الملونة */
+}
+
+/* تخصيص ألوان الأعمدة كما في الصورة */
+.column[data-status="todo"] {
+    border-top-color: #d1d5db; /* رمادي */
+}
+
+.column[data-status="doing"] {
+    background-color: #fffdf2; /* خلفية مائلة للأصفر */
+    border-top-color: #fbbf24; /* أصفر */
+}
+
+.column[data-status="done"] {
+    background-color: #f0fdf4; /* خلفية مائلة للأخضر */
+    border-top-color: #4ade80; /* أخضر */
+}
+
+/* عناوين الأعمدة */
+.column h2 {
+    text-align: center;
+    color: #333;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* عداد المهام الصغير */
+.count {
+    background: #eee;
+    font-size: 0.9rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+    color: #666;
+}
+
+/* تنسيق المهمة داخل القائمة */
+.task {
+    background: white;
+    border: 1px solid #f0f0f0;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-title {
+    font-weight: 600;
+    display: block;
+}
+
+.task-priority {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.task-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.task-actions .btn {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    background: #f3f4f6;
+    color: #444;
+}
+
+/* للتجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
